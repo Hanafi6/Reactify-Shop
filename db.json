@@ -1,0 +1,560 @@
+{
+  "users": [
+    {
+      "email": "Lacheu7@gmail.com",
+      "password": "$2a$10$SW4iI0DU.Or.Wx4eu6It7.RsBPM659o1PuKyNlT//VQfF1/GMRHde",
+      "name": "Mahmoud Ahmed ",
+      "role": "admin",
+      "favorites": [
+        1,
+        5,
+        2,
+        8
+      ],
+      "balance": 1200,
+      "cart": [],
+      "purchases": [],
+      "id": 3
+    },
+    {
+      "email": "vddtyhvf@gmail.com",
+      "password": "$2a$10$q90Kpa92i2XXoxoHFeE2Y.3jJSXlxuEaiZTeeUI1GLUts3U4Ln2i2",
+      "name": "Prave",
+      "role": "admin",
+      "favorites": [
+        5,
+        7,
+        12,
+        8,
+        1,
+        11,
+        10,
+        14,
+        9,
+        15,
+        13
+      ],
+      "balance": 950,
+      "cart": [],
+      "purchases": [],
+      "id": 4,
+      "price": "1505",
+      "category": "Electronics"
+    },
+    {
+      "email": "user1@gamil.com",
+      "password": "$2a$10$aAxu/VvBk/CE7ahi2Z95guQRUZk6hxAA1MODEiM1x4DrwRvVx4yIm",
+      "name": "user1",
+      "role": "user",
+      "favorites": [
+        1,
+        11,
+        5,
+        7,
+        12,
+        8,
+        10
+      ],
+      "balance": 2000,
+      "cart": [],
+      "purchases": [],
+      "id": 5,
+      "blocked": true
+    },
+    {
+      "email": "user2@gmail.com",
+      "password": "$2a$10$8xXjwz.98hgosgZcv1JQjuTVCF5ztfKuB/7UuaCZbzaTZafsvG9/O",
+      "name": "user2",
+      "role": "user",
+      "favorites": [
+        1,
+        7,
+        5,
+        12,
+        8,
+        16,
+        11,
+        10,
+        15,
+        14,
+        13,
+        9
+      ],
+      "balance": 1300,
+      "cart": [
+        {
+          "productId": 10,
+          "name": "Camera",
+          "price": "220",
+          "quantity": 8
+        },
+        {
+          "productId": 9,
+          "name": "Backpack",
+          "price": 80,
+          "quantity": 1
+        }
+      ],
+      "purchases": [
+        {
+          "productId": 11,
+          "name": "Book",
+          "price": 40,
+          "quantity": 1,
+          "date": "2025-09-25T12:06:21.330Z"
+        },
+        {
+          "productId": 11,
+          "name": "Book",
+          "price": 40,
+          "quantity": 1,
+          "date": "2025-09-25T13:22:04.604Z"
+        }
+      ],
+      "id": 6,
+      "blocked": true
+    },
+    {
+      "email": "ElSHafay@outlook.com",
+      "password": "$2a$10$n1hngbXX7fza.gsVXG6Cj./ETUWb4Z5znWQVkm/xFIgVyFLLwBmRS",
+      "name": "El Shafay",
+      "role": "user",
+      "favorites": [
+        9,
+        12,
+        15
+      ],
+      "cart": [
+        {
+          "productId": 14,
+          "name": "Jacket",
+          "price": 150,
+          "quantity": 1
+        }
+      ],
+      "balance": 0,
+      "id": 7
+    }
+  ],
+  "products": [
+    {
+      "id": 9,
+      "name": "Backpack",
+      "price": 80,
+      "category": "Accessories",
+      "inStock": 18,
+      "comments": [],
+      "favorites": [
+        4,
+        6,
+        7,
+        4
+      ]
+    },
+    {
+      "id": 11,
+      "name": "Book",
+      "price": 40,
+      "category": "Books",
+      "inStock": 48,
+      "comments": [
+        {
+          "text": "Its Expensev",
+          "date": "2025-09-28T11:58:00.952Z",
+          "userId": 6,
+          "productId": 11,
+          "id": 1759060681017
+        },
+        {
+          "text": "First Comment",
+          "date": "2025-09-28T14:19:32.116Z",
+          "userId": 6,
+          "productId": 11,
+          "id": 1759069172247
+        }
+      ],
+      "favorites": [
+        5,
+        6
+      ]
+    },
+    {
+      "id": 12,
+      "name": "Banana",
+      "price": 2,
+      "category": "Food",
+      "inStock": 100,
+      "comments": [],
+      "favorites": [
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "id": 13,
+      "name": "Apple",
+      "price": 3,
+      "category": "Food",
+      "inStock": 90,
+      "comments": [],
+      "favorites": [
+        6,
+        4
+      ]
+    },
+    {
+      "id": 14,
+      "name": "Jacket",
+      "price": 150,
+      "category": "Clothing",
+      "inStock": 25,
+      "comments": [
+        {
+          "text": "sasas",
+          "date": "2025-09-24T12:20:30.217Z",
+          "userId": 4,
+          "productId": 14,
+          "id": 1758716430279
+        }
+      ],
+      "favorites": [
+        6,
+        4
+      ]
+    },
+    {
+      "id": 15,
+      "name": "T-shirt",
+      "price": 50,
+      "category": "Clothing",
+      "inStock": 40,
+      "comments": [],
+      "favorites": [
+        6,
+        7,
+        4
+      ]
+    },
+    {
+      "id": 16,
+      "name": "T-shirt",
+      "price": 20,
+      "category": "Clothing",
+      "inStock": 2,
+      "comments": [],
+      "favorites": [
+        6
+      ]
+    }
+  ],
+  "notifications": [
+    {
+      "id": 1,
+      "type": "add_to_cart",
+      "message": "Mahmoud added Laptop to his cart",
+      "userId": 5,
+      "targetId": 12,
+      "for": "admin",
+      "seen": true,
+      "createdAt": "2025-09-28T01:00:00Z"
+    },
+    {
+      "id": 2,
+      "type": "new_comment",
+      "message": "Sara commented on your post",
+      "userId": 8,
+      "targetId": 20,
+      "for": "Mahmoud",
+      "seen": true,
+      "createdAt": "2025-09-27T23:50:00Z"
+    },
+    {
+      "userId": 6,
+      "productId": 15,
+      "type": "add_to_cart",
+      "message": "user2 added T-shirt to their cart 🛒",
+      "seen": true,
+      "for": "admin",
+      "date": "2025-09-28T12:55:08.051Z",
+      "id": 3
+    },
+    {
+      "userId": 6,
+      "productId": 15,
+      "type": "add_to_cart",
+      "message": "user2 added T-shirt to their cart 🛒",
+      "seen": true,
+      "for": "admin",
+      "date": "2025-09-28T12:57:24.756Z",
+      "id": 4
+    },
+    {
+      "userId": 6,
+      "productId": 11,
+      "type": "add_to_cart",
+      "message": "user2 added Book to their cart 🛒",
+      "seen": true,
+      "for": "admin",
+      "date": "2025-09-28T12:57:50.731Z",
+      "id": 5
+    },
+    {
+      "userId": 6,
+      "productId": 15,
+      "type": "add_to_cart",
+      "message": "user2 added T-shirt to their cart 🛒",
+      "seen": true,
+      "for": "admin",
+      "date": "2025-09-28T12:58:00.723Z",
+      "id": 6
+    },
+    {
+      "userId": 6,
+      "productId": 16,
+      "type": "add_to_cart",
+      "message": "user2 added T-shirt to their cart 🛒",
+      "seen": true,
+      "for": "admin",
+      "date": "2025-09-28T12:59:51.218Z",
+      "id": 7
+    },
+    {
+      "userId": 6,
+      "productId": 14,
+      "type": "add_to_cart",
+      "message": "user2 added Jacket to their cart 🛒",
+      "seen": true,
+      "for": "admin",
+      "date": "2025-09-28T13:00:20.459Z",
+      "id": 8
+    },
+    {
+      "userId": 6,
+      "productId": 15,
+      "type": "add_to_cart",
+      "message": "user2 added T-shirt to their cart 🛒",
+      "seen": true,
+      "for": "admin",
+      "date": "2025-09-28T13:00:46.858Z",
+      "id": 9
+    },
+    {
+      "userId": 6,
+      "productId": 11,
+      "type": "add_to_cart",
+      "message": "user2 added Book to their cart 🛒",
+      "seen": true,
+      "for": "admin",
+      "date": "2025-09-28T13:08:15.602Z",
+      "id": 10
+    },
+    {
+      "userId": 6,
+      "productId": 11,
+      "type": "add_to_cart",
+      "message": "user2 added Book to their cart 🛒",
+      "seen": true,
+      "for": "admin",
+      "date": "2025-09-28T13:11:09.146Z",
+      "id": 11
+    },
+    {
+      "userId": 6,
+      "productId": 16,
+      "type": "add_to_cart",
+      "message": "user2 added T-shirt to their cart 🛒",
+      "seen": true,
+      "for": "admin",
+      "date": "2025-09-28T13:11:52.074Z",
+      "id": 12
+    },
+    {
+      "userId": 6,
+      "productId": 13,
+      "type": "add_to_cart",
+      "message": "user2 added Apple to their cart 🛒",
+      "seen": true,
+      "for": "admin",
+      "date": "2025-09-28T13:12:01.938Z",
+      "id": 13
+    },
+    {
+      "userId": 6,
+      "productId": 15,
+      "type": "add_to_cart",
+      "message": "user2 added T-shirt to their cart 🛒",
+      "seen": true,
+      "for": "admin",
+      "date": "2025-09-28T13:14:14.449Z",
+      "id": 14
+    },
+    {
+      "userId": 6,
+      "productId": 12,
+      "type": "add_to_cart",
+      "message": "user2 added Banana to their cart 🛒",
+      "seen": true,
+      "for": "admin",
+      "date": "2025-09-28T13:14:24.410Z",
+      "id": 15
+    },
+    {
+      "userId": 6,
+      "productId": 11,
+      "type": "add_to_cart",
+      "message": "user2 added Book to their cart 🛒",
+      "seen": true,
+      "for": "admin",
+      "date": "2025-09-28T13:18:20.745Z",
+      "id": 16
+    },
+    {
+      "userId": 6,
+      "productId": 9,
+      "type": "add_to_cart",
+      "message": "user2 added Backpack to their cart 🛒",
+      "seen": true,
+      "for": "admin",
+      "date": "2025-09-28T13:18:34.353Z",
+      "id": 17
+    },
+    {
+      "userId": 6,
+      "productId": 12,
+      "type": "add_to_cart",
+      "message": "user2 added Banana to their cart 🛒",
+      "seen": true,
+      "for": "admin",
+      "date": "2025-09-28T13:18:45.529Z",
+      "id": 18
+    },
+    {
+      "userId": 6,
+      "productId": 11,
+      "type": "add_to_cart",
+      "message": "user2 added Book to their cart 🛒",
+      "seen": true,
+      "for": "admin",
+      "date": "2025-09-28T13:24:11.465Z",
+      "id": 19
+    },
+    {
+      "userId": 6,
+      "productId": 11,
+      "type": "add_to_cart",
+      "message": "user2 added Book to their cart 🛒",
+      "seen": true,
+      "for": "admin",
+      "date": "2025-09-28T13:27:21.208Z",
+      "id": 20
+    },
+    {
+      "userId": 6,
+      "productId": 12,
+      "type": "add_to_cart",
+      "message": "user2 added Banana to their cart 🛒",
+      "seen": true,
+      "for": "admin",
+      "date": "2025-09-28T13:27:30.072Z",
+      "id": 21
+    },
+    {
+      "userId": 6,
+      "productId": 11,
+      "type": "add_to_cart",
+      "message": "user2 added Book to their cart 🛒",
+      "seen": true,
+      "for": "admin",
+      "date": "2025-09-28T13:28:38.936Z",
+      "id": 22
+    },
+    {
+      "userId": 6,
+      "productId": 11,
+      "type": "add_to_cart",
+      "message": "user2 added Book to their cart 🛒",
+      "seen": true,
+      "for": "admin",
+      "date": "2025-09-28T14:04:55.853Z",
+      "id": 23
+    },
+    {
+      "userId": 6,
+      "productId": 9,
+      "type": "add_to_cart",
+      "message": "user2 added Backpack to their cart 🛒",
+      "seen": true,
+      "for": "admin",
+      "date": "2025-09-28T14:09:21.277Z",
+      "id": 24
+    },
+    {
+      "userId": 6,
+      "productId": 1759069172116,
+      "type": "add_comment",
+      "message": "user2 added a comment to Book 🗨️",
+      "seen": false,
+      "for": "admin",
+      "date": "2025-09-28T14:19:32.116Z",
+      "id": 25
+    }
+  ],
+  "rules": {
+    "products": {
+      "read": [
+        "admin",
+        "manager",
+        "editor",
+        "user"
+      ],
+      "write": [
+        "admin",
+        "manager"
+      ],
+      "update": [
+        "admin",
+        "manager",
+        "editor"
+      ],
+      "delete": [
+        "admin"
+      ]
+    },
+    "users": {
+      "read": [
+        "admin",
+        "manager"
+      ],
+      "write": [
+        "admin"
+      ],
+      "update": [
+        "admin",
+        "manager"
+      ],
+      "delete": [
+        "admin"
+      ]
+    },
+    "orders": {
+      "read": [
+        "admin",
+        "manager",
+        "user"
+      ],
+      "write": [
+        "admin",
+        "manager",
+        "user"
+      ],
+      "update": [
+        "admin",
+        "manager"
+      ],
+      "delete": [
+        "admin"
+      ]
+    }
+  }
+}

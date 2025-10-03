@@ -74,7 +74,7 @@ export default function Dashboard() {
           </Link>
 
           <Link
-            to="/products"
+            to="/dashBord_ProductPage"
             className="hover:bg-gray-700 rounded-lg px-3 py-2 transition"
           >
             Products
@@ -85,7 +85,7 @@ export default function Dashboard() {
               to="/users-data"
               className="hover:bg-gray-700 rounded-lg px-3 py-2 transition"
             >
-              Add Product
+              Users Enhance
             </Link>
           ) : (
             <>

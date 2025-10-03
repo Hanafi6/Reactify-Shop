@@ -16,6 +16,9 @@ import NotFound from './Commponent/NotFound.jsx'
 import useAuthStore from "./Store/useAuthStore";
 import useProductStore from "./Store/useProduct.js";
 import EditeProfile from "./Commponent/EditeProfile.jsx";
+import DashBordProductPage from "./Commponent/DashBordProductPage.jsx";
+import useNotificationStore from "./Store/useNotificationStore .js";
+import NotificationsPage from './Commponent/Notifications.jsx'
 
 
 // 🎬 أنيميشن الانتقالات بين الصفحات
@@ -26,6 +29,7 @@ const pageVariants = {
 };
 
 function PageWrapper({ children }) {
+
   return (
     <motion.div
       variants={pageVariants}
@@ -41,13 +45,16 @@ function PageWrapper({ children }) {
 }
 
 function App() {
+
   const { token, GetUser } = useAuthStore();
   const { fetchProducts } = useProductStore();
+  const { fetchNotifications } = useNotificationStore();
   const location = useLocation();
 
   // 📦 تحميل المنتجات أول ما التطبيق يفتح
   useEffect(() => {
     fetchProducts();
+    fetchNotifications()
   }, []);
 
   // 👤 تحميل بيانات المستخدم لو فيه توكن
@@ -77,6 +84,16 @@ function App() {
               </PageWrapper>
             }
           />
+          <Route
+            path="/notfications"
+            element={
+              <PageWrapper>
+                <ProtectedRoute allowedRoles={["user", "admin"]}>
+                  <NotificationsPage />
+                </ProtectedRoute>
+              </PageWrapper>
+            }
+          />
 
           <Route
             path="/formate-profile"
@@ -84,6 +101,17 @@ function App() {
               <PageWrapper>
                 <ProtectedRoute allowedRoles={["user"]}>
                   <EditeProfile />
+                </ProtectedRoute>
+              </PageWrapper>
+            }
+          />
+
+          <Route
+            path="/dashBord_ProductPage"
+            element={
+              <PageWrapper>
+                <ProtectedRoute allowedRoles={["admin"]}>
+                  <DashBordProductPage />
                 </ProtectedRoute>
               </PageWrapper>
             }
@@ -145,7 +173,7 @@ function App() {
               </PageWrapper>
             }
           />
-          
+
 
           {/* 👥 بيانات المستخدمين — للأدمن فقط */}
           <Route

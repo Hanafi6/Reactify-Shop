@@ -9,7 +9,7 @@ import {
 import useAuthStore from "../Store/useAuthStore";
 import useProductStore from "../Store/useProduct";
 import useNotificationStore from "../Store/useNotificationStore ";
-import  NOTIFICATION_TYPES  from "../Notif/notificationTypes";
+import NOTIFICATION_TYPES from "../Notif/notificationTypes";
 
 
 export default function Cart() {
@@ -18,24 +18,24 @@ export default function Cart() {
   const { notifications, markAsSeen, fetchNotifications } =
     useNotificationStore();
 
-    const handleRemoveProductFromUserCart = (productId) => {
-      useAuthStore.getState().removeProductFromCart(productId);
-    };
+  const handleRemoveProductFromUserCart = (productId) => {
+    useAuthStore.getState().removeProductFromCart(productId);
+  };
 
 
   // 🧭 عند فتح صفحة الكارت نجيب الإشعارات الخاصة بيها
   useEffect(() => {
-    fetchNotifications("cart");
+    // fetchNotifications("cart");
   }, [fetchNotifications]);
 
   // ✅ عند دخول المستخدم للكارتس، نخلي الإشعارات دي Seen
   useEffect(() => {
     notifications.forEach((n) => {
-      if (n.type ===  NOTIFICATION_TYPES.ADD_TO_CART && !n.seen) {
-        markAsSeen(n.id);
+      if (n.type === NOTIFICATION_TYPES.ADD_TO_CART) {
+        markAsSeen(n.id, user.role, user.id);
       }
     });
-  }, [notifications, markAsSeen]);
+  }, []);
 
   // 🛒 Cart items
   const cartItems = user?.cart || [];

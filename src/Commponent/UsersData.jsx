@@ -17,16 +17,22 @@ export default function UsersData() {
 
   // 🧱 دالة البلوك
   const handleBlock = async (userId) => {
+    const ifUserBlock = users.find(e => e.id === userId)?.blocked;
+
     setUsers((prev) =>
-      prev.map((u) => (u.id === userId ? { ...u, blocked: !u.blocked } : u))
+      prev.map((u) =>
+        u.id === userId ? { ...u, blocked: !ifUserBlock } : u
+      )
     );
 
     try {
-      await updateUser(userId, { blocked: true }); // 👈 تعديل في السيرفر لو حبيت
+      await updateUser(userId, { blocked: !ifUserBlock }); // 👈 تحديث السيرفر
     } catch (err) {
       console.error("Failed to block user:", err);
     }
   };
+
+
 
   if (loading)
     return <p className="text-center text-gray-400 text-lg">Loading users...</p>;
@@ -57,9 +63,8 @@ export default function UsersData() {
                 initial={{ opacity: 0, scale: 0.8, y: 30 }}
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 transition={{ duration: 0.3 }}
-                className={`rounded-2xl p-5 shadow-lg transition bg-gray-800 hover:scale-105 ${
-                  user.blocked ? "opacity-60 grayscale" : ""
-                }`}
+                className={`rounded-2xl p-5 shadow-lg transition bg-gray-800 hover:scale-105 ${user.blocked ? "opacity-60 grayscale" : ""
+                  }`}
               >
                 {/* 🧑 User Info */}
                 <div className="mb-3 flex justify-between items-start">
@@ -77,11 +82,10 @@ export default function UsersData() {
                   <motion.button
                     whileTap={{ scale: 0.9 }}
                     onClick={() => handleBlock(user.id)}
-                    className={`p-2 rounded-lg text-sm font-bold flex items-center gap-1 transition ${
-                      user.blocked
-                        ? "bg-red-700 hover:bg-red-600"
-                        : "bg-gray-700 hover:bg-red-500"
-                    }`}
+                    className={`p-2 rounded-lg text-sm font-bold flex items-center gap-1 transition ${user.blocked
+                      ? "bg-red-700 hover:bg-red-600"
+                      : "bg-gray-700 hover:bg-red-500"
+                      }`}
                   >
                     <FaBan />
                     {user.blocked ? "Unblock" : "Block"}

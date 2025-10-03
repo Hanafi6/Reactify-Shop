@@ -10,6 +10,7 @@ import TooltipWrapper from "./TooltipWrapper";
 import { useNavigate } from "react-router-dom";
 import useNotificationStore from "../Store/useNotificationStore ";
 import NOTIFICATION_TYPES from "../Notif/notificationTypes";
+import useBlockedCheck from "../Notif/useBlockedCheck";
 
 
 
@@ -18,7 +19,7 @@ function CommentModal({ product, onClose, user }) {
   const { updateProduct, addComents } = useProductStore()
   const [comments, setComments] = useState(product.comments || []);
   const [text, setText] = useState("");
-    const { addNotification } = useNotificationStore();
+  const { addNotification } = useNotificationStore();
 
 
   useEffect(() => {
@@ -36,15 +37,15 @@ function CommentModal({ product, onClose, user }) {
       date: new Date().toISOString(),
     };
 
-      addNotification({
-        userId: user.id,                 // اللي عمل الحدث
-        productId: newComment.id,           // المنتج اللي ضافه
-        type: NOTIFICATION_TYPES.ADD_COMMENT,             // نوع الإشعار
-        message: `${user.name} added a comment to ${product.name} 🗨️`,
-        seen: false,                     // لسه متشافش
-        for: "admin",                    // الإشعار موجه للأدمن
-        date: new Date().toISOString()   // التاريخ الحالي
-      });
+    addNotification({
+      userId: user.id,                 // اللي عمل الحدث
+      productId: newComment.id,           // المنتج اللي ضافه
+      type: NOTIFICATION_TYPES.ADD_COMMENT,             // نوع الإشعار
+      message: `${user.name} added a comment to ${product.name} 🗨️`,
+      seen: false,                     // لسه متشافش
+      for: "admin",                    // الإشعار موجه للأدمن
+      date: new Date().toISOString()   // التاريخ الحالي
+    });
 
     setComments((prev) => [...prev, newComment]);
     addComents?.(product.id, Text, user.id); // 👈 نضيف الكومنت للمنتج في الستور
@@ -165,19 +166,24 @@ export default function Products() {
     isEditing,
     addComents,
     addComentModal,
-    selectedProduct, setSelectedProduct, updateProduct
+    selectedProduct,
+    setSelectedProduct,
+    updateProduct
   } = useProductStore();
 
-  const { user, AddFavorite, updateUserBalance, updateUser } =
-    useAuthStore();
+  const { user,
+    AddFavorite,
+    updateUserBalance,
+    updateUser
+  } = useAuthStore();
+
+  const { runWithCheck, BlockedPopup } = useBlockedCheck();
+
 
   const navigate = useNavigate();
 
   const [users, setUsers] = useState([]);
   const [openModaleComments, setOpenModaleComments] = useState(false);
-
-  useEffect(() => {
-  }, [products])
 
   useEffect(() => {
     getUsers()
@@ -487,16 +493,9 @@ export default function Products() {
     }
   };
 
-
-
   const handelAddFave = (e, product, user) => {
     AddFavorite(product.id, user.id, user, product);
   };
-
-  // const AddComment = (id, comment) => {
-  //   addComents(id, comment, user.id);
-  //   setIsModale(false, false);
-  // };
 
   return (
     <>
